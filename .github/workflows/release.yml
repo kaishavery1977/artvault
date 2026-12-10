@@ -1,0 +1,78 @@
+name: Release
+
+# Builds the downloadable ArtVault artifacts and attaches them to a
+# GitHub Release:
+#   - artvault-v<version>-web.zip   (flutter build web --release)
+#   - artvault-v<version>.apk       (flutter build apk --release, debug-key
+#                                    fallback when no key.properties exists —
+#                                    same behaviour as android/app/build.gradle.kts)
+#
+# Trigger: push a v* tag (e.g. v0.1.1) or run manually from Actions.
+# To populate the existing v0.1.0 release, re-run this workflow on tag v0.1.0.
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to build/upload (e.g. v0.1.0)"
+        required: true
+        default: "v0.1.0"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.44.8"
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze --fatal-infos --fatal-warnings
+
+      - name: Test
+        run: flutter test
+
+      - name: Resolve release tag
+        id: tag
+        run: |
+          TAG="${{ inputs.tag }}"
+          if [ -z "$TAG" ]; then TAG="${GITHUB_REF_NAME}"; fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Release tag: $TAG"
+
+      - name: Build web
+        run: flutter build web --release
+
+      - name: Build Android APK (release)
+        run: flutter build apk --release
+
+      - name: Package artifacts
+        run: |
+          TAG="${{ steps.tag.outputs.tag }}"
+          cd build/web && zip -qr "../../artvault-${TAG}-web.zip" . && cd ../..
+          cp build/app/outputs/flutter-apk/app-release.apk "artvault-${TAG}.apk"
+          ls -lh artvault-${TAG}-web.zip artvault-${TAG}.apk
+
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.tag }}
+          files: |
+            artvault-${{ steps.tag.outputs.tag }}-web.zip
+            artvault-${{ steps.tag.outputs.tag }}.apk
+          fail_on_unmatched_files: true
