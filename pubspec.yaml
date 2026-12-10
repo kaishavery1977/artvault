@@ -7,7 +7,7 @@ environment:
   sdk: ^3.12.2
 
 dependencies:
-  cached_network_image: ^3.4.1
+  cached_network_image: ^4.1.1
   camera: ^0.12.0
   cloud_firestore: ^6.8.0
   cloud_functions: ^6.3.6
