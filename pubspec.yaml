@@ -62,7 +62,7 @@ dependencies:
   shimmer: ^3.0.0
   sign_in_with_apple: ^8.1.0
   speech_to_text: ^7.4.0
-  url_launcher: ^6.3.2
+  url_launcher: ^6.3.3
   uuid: ^4.6.0
   fl_chart: ^1.2.0
 dev_dependencies:
