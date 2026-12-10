@@ -1,7 +1,14 @@
 # 🎨 ArtVault — Your Private Gallery
 
 <p align="center">
-  <img src="docs/images/onboarding.png" width="300" alt="ArtVault onboarding — Curate Your Collection">
+  <a href="https://github.com/kaishavery1977">
+    <img src="docs/social-preview.png" width="100%" alt="ArtVault — Your private gallery (Flutter web + Android, real-time sync). Click to view Kais Havery on GitHub.">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/kaishavery1977"><b>👤 View all my projects on GitHub (@kaishavery1977)</b></a>
+  &nbsp;·&nbsp; <a href="https://github.com/kaishavery1977?tab=repositories">All repositories</a>
 </p>
 
 <p align="center"><b>A secure, offline-first Flutter app for managing art collections —<br>
