@@ -58,7 +58,7 @@ dependencies:
   printing: ^5.14.3
   qr_flutter: ^4.1.0
   razorpay_flutter: ^1.4.5
-  share_plus: ^13.3.0
+  share_plus: ^13.3.1
   shimmer: ^3.0.0
   sign_in_with_apple: ^8.1.0
   speech_to_text: ^7.4.0
