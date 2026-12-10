@@ -1,8 +1,11 @@
 name: CodeQL
 
-# Static analysis for the Cloud Functions (JavaScript) and the Android
-# Kotlin sources. Dart is not a CodeQL language; `flutter analyze` in the
-# CI workflow covers Dart. Results surface in the Security tab.
+# Static analysis for the Cloud Functions (JavaScript/TypeScript).
+# Dart is not a CodeQL language; `flutter analyze` in the CI workflow covers
+# Dart. The Android/Kotlin side is a generated Flutter shell (MainActivity +
+# home widget) analyzed via the analyzer/tests in CI, so java-kotlin is
+# intentionally not enabled here — `build-mode: none` cannot build the
+# Flutter Gradle project and fails SARIF upload. Results: Security tab.
 
 on:
   push:
@@ -29,8 +32,6 @@ jobs:
       matrix:
         include:
           - language: javascript-typescript
-            build-mode: none
-          - language: java-kotlin
             build-mode: none
     steps:
       - uses: actions/checkout@v4
