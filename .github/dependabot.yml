@@ -1,0 +1,16 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: weekly
+  # Flutter/Dart dependencies are declared in pubspec.yaml; Dependabot's pub
+  # support watches pub.dev advisories for those packages.
+  - package-ecosystem: "pub"
+    directory: "/"
+    schedule:
+      interval: weekly
+  - package-ecosystem: "npm"
+    directory: "/functions"
+    schedule:
+      interval: weekly
