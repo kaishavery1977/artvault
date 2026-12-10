@@ -66,7 +66,14 @@ void main() {
     // The whole bug: fractional ticks (0, 0.5, 1…) collapsed onto the same
     // month label. Explicit bounds + interval 1 = one tick per point.
     expect(data.minX, 0);
-    expect(data.maxX, 4);
+    // The chart carry-forwards months up to today, so the axis spans
+    // May 2026..current month. Compute it (like the long-history test below)
+    // instead of hard-coding 4, which broke as soon as the calendar moved
+    // past September 2026 (CI ran in December: expected 4, got 7).
+    final now = DateTime.now();
+    final fillMonths = (now.year - 2026) * 12 + (now.month - 5) + 1;
+    final expectedMaxX = (fillMonths - 1).toDouble();
+    expect(data.maxX, expectedMaxX);
     expect(data.titlesData.bottomTitles.sideTitles.interval, 1);
   });
 
