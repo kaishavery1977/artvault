@@ -58,7 +58,7 @@ jobs:
       # npm 11) rejects the committed lockfile as out of sync. Pin Node 20
       # to match the Firebase runtime instead of weakening the audit gate.
       - name: Set up Node for functions audit
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "20"
       - name: Functions audit (high only)
